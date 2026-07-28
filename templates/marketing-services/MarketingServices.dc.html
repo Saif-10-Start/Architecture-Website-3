@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Marketing Services" description="Services page: approach, process, delivery tabs" -->
+<helmet><style>.row-line{width:0}.row-line-hover{width:100%}</style><script src="./ds-base.js"></script><script src="../../i18n.js?v=3"></script><style>[lang="mt"],[lang="mt"] *{font-family:"Noto Sans",Arial,sans-serif !important}</style></helmet>
+<div class="bg-plus-field" lang="{{pageLang}}" style="font-family:Archivo,&quot;Noto Sans&quot;,Arial,sans-serif;min-height:100vh;padding-top:72px">
+<div class="plus-field-content">
+<dc-import name="SiteChrome" services-href="../marketing-services/MarketingServices.dc.html" hint-size="100%,0"></dc-import>
+<section id="services" style="padding:56px 40px 20px">
+<div class="text-wash-page text-wash-block" style="max-width:900px;display:block;width:100%">
+<div class="text-wash-content" style="display:block">
+<h1 style="font-weight:900;font-size:clamp(40px,6vw,72px);letter-spacing:-0.02em;line-height:1.08;margin:12px 0 0">{{txt.servicesTitle}}</h1>
+<p style="font-size:18px;max-width:560px;margin-top:24px;color:#615D50;line-height:1.6">{{txt.servicesLead}}</p>
+</div>
+</div>
+</section>
+<section style="padding:20px 40px 20px">
+
+<div style="margin-top:36px;display:flex;flex-direction:column">
+<sc-for list="{{serviceRows}}" as="s" hint-placeholder-count="4">
+<div onMouseEnter="{{s.hoverIn}}" onMouseLeave="{{s.hoverOut}}" style="position:relative;display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:32px;padding:28px 0;border-top:1px solid rgba(20,19,16,.14)">
+<span style="display:flex;align-items:center;gap:14px;font-weight:900;font-size:28px;letter-spacing:-0.01em;color:var(--color-black)"><img src="../../assets/plus-mark.svg" style="width:20px;flex:none">{{s.title}}</span>
+<p style="font-size:15.5px;line-height:1.65;color:#615D50;max-width:60ch;margin:0">{{s.body}}</p>
+<div class="{{s.lineClass}}" style="position:absolute;left:0;bottom:0;height:2px;background:var(--accent-primary);transition:width .3s ease"></div>
+</div>
+</sc-for>
+<div style="border-top:1px solid rgba(20,19,16,.14)"></div>
+</div>
+</section>
+<section style="padding:60px 40px 60px">
+<div style="margin-top:20px">
+<x-import component-from-global-scope="MoreArchitectureDesignSystem_1c3961.Tabs" tabs="{{tabList}}" active="{{activeTab}}" on-change="{{setTab}}" hint-size="100%,44px"></x-import>
+</div>
+<p style="margin:16px 0 0;font-size:14px;color:#615D50;max-width:60ch">{{tabCaption}}</p>
+<div style="margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="3">
+<sc-if value="{{p.visible}}" hint-placeholder-val="{{true}}">
+<div class="text-wash-page text-wash-block" style="padding:28px">
+<div class="text-wash-content">
+<span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#615D50">{{p.step}}</span>
+<span style="font-weight:900;font-size:22px;letter-spacing:-0.01em;display:block;margin-top:10px">{{p.title}}</span>
+<p style="font-size:15px;color:#615D50;line-height:1.6;margin:8px 0 0">{{p.body}}</p>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</section>
+<section style="padding:70px 40px;background:#141310;color:#F3EFE6;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px">
+<h2 style="font-weight:900;font-size:40px;letter-spacing:-0.01em;margin:0;max-width:420px">{{txt.ctaBig}}</h2>
+<x-import component-from-global-scope="MoreArchitectureDesignSystem_1c3961.Button" variant="accent" hint-size="180px,50px" onClick="{{goContact}}">{{txt.ctaButton}}</x-import>
+</section>
+<footer style="padding:32px clamp(20px,5vw,40px);max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;font-size:13px;line-height:1.7;color:var(--color-graphite)">
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerName}}</p><p style="margin:0">{{txt.footerStudioNo}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerContact}}</p><p style="margin:0"><a href="mailto:studio@morearchitecture.plus">studio@morearchitecture.plus</a></p><p style="margin:0"><a href="tel:+12125550134">+1 (212) 555-0134</a></p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerHours}}</p><p style="margin:0">{{txt.footerHoursValue}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerSite}}</p><p style="margin:0"><a href="../marketing-homepage/MarketingHomepage.dc.html#work">{{txt.navWork}}</a></p><p style="margin:0"><a href="../marketing-about/MarketingAbout.dc.html">{{txt.navStudio}}</a></p><p style="margin:0"><a href="../marketing-contact/MarketingContact.dc.html">{{txt.navContact}}</a></p></div>
+</footer>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: 'Approach', uiLang: 'en' };
+  componentDidMount() {
+    this.setState({ uiLang: window.MADS_I18N.getLang() });
+    this._onLangChange = (e) => this.setState({ uiLang: e.detail });
+    window.addEventListener('ds-langchange', this._onLangChange);
+  }
+  componentWillUnmount() { window.removeEventListener('ds-langchange', this._onLangChange); }
+  tr(key) { return window.MADS_I18N.t(this.state.uiLang, key); }
+  renderVals() {
+    const tab = this.state.tab;
+    const hoverRow = this.state.hoverRow;
+    const T = ['navWork','navStudio','navContact','ctaBig','ctaButton','servicesTitle','servicesLead','servicesEyebrow','footerName','footerStudioNo','footerContact','footerHours','footerHoursValue','footerSite'];
+    const txt = {}; T.forEach(k => txt[k] = this.tr(k));
+    const serviceRows = [
+      { title: this.tr('svc1Title'), body: this.tr('svc1Body') },
+      { title: this.tr('svc2Title'), body: this.tr('svc2Body') },
+      { title: this.tr('svc3Title'), body: this.tr('svc3Body') },
+      { title: this.tr('svc4Title'), body: this.tr('svc4Body') }
+    ].map((row, i) => ({
+      ...row,
+      lineClass: hoverRow === i ? 'row-line-hover' : 'row-line',
+      hoverIn: () => this.setState({ hoverRow: i }),
+      hoverOut: () => this.setState({ hoverRow: null })
+    }));
+    const PANELS_BY_TAB = {
+      Approach: {
+        caption: this.tr('captionApproach'),
+        steps: [
+          {step:this.tr('step1'),title:this.tr('step1Title'),body:this.tr('step1Body')},
+          {step:this.tr('step2'),title:this.tr('step2Title'),body:this.tr('step2Body')},
+          {step:this.tr('step3'),title:this.tr('step3Title'),body:this.tr('step3Body')}
+        ]
+      },
+      Process: {
+        caption: this.tr('captionProcess'),
+        steps: [
+          {step:this.tr('procPhase1'),title:this.tr('procPhase1Title'),body:this.tr('procPhase1Body')},
+          {step:this.tr('procPhase2'),title:this.tr('procPhase2Title'),body:this.tr('procPhase2Body')},
+          {step:this.tr('procPhase3'),title:this.tr('procPhase3Title'),body:this.tr('procPhase3Body')}
+        ]
+      },
+      Delivery: {
+        caption: this.tr('captionDelivery'),
+        steps: [
+          {step:this.tr('delStage1'),title:this.tr('delStage1Title'),body:this.tr('delStage1Body')},
+          {step:this.tr('delStage2'),title:this.tr('delStage2Title'),body:this.tr('delStage2Body')},
+          {step:this.tr('delStage3'),title:this.tr('delStage3Title'),body:this.tr('delStage3Body')}
+        ]
+      }
+    };
+    const active = PANELS_BY_TAB[tab] || PANELS_BY_TAB.Approach;
+    return {
+      txt,
+      pageLang: this.state.uiLang,
+      serviceRows,
+      tabList: [this.tr('tabApproach'),this.tr('tabProcess'),this.tr('tabDelivery')],
+      activeTab: tab,
+      setTab: (t) => this.setState({ tab: t }),
+      tabCaption: active.caption,
+      panels: active.steps.map(s => ({ ...s, visible: true })),
+      goContact: () => { window.location.href = '../marketing-contact/MarketingContact.dc.html'; }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+:root{
+--radius-none:0px;
+--radius-sm:2px;
+--radius-md:4px;
+--radius-full:999px;
+--shadow-card:0 1px 0 rgba(20,19,16,0.06);
+--shadow-raised:0 8px 24px rgba(20,19,16,0.10);
+--shadow-inset:inset 0 0 0 1px rgba(20,19,16,0.14);
+--border-width-hairline:1px;
+--border-width-bold:2px;
+--ease-standard:cubic-bezier(.2,.7,.3,1); /* @kind other */
+--duration-fast:120ms; /* @kind other */
+--duration-normal:200ms; /* @kind other */
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Marketing Project Detail" description="Project detail page: hero image, spec table, related work" -->
+<helmet><script src="./ds-base.js"></script><script src="../../i18n.js?v=3"></script><style>[lang="mt"],[lang="mt"] *{font-family:"Noto Sans",Arial,sans-serif !important}</style></helmet>
+<div class="bg-plus-field" lang="{{pageLang}}" style="font-family:Archivo,&quot;Noto Sans&quot;,Arial,sans-serif;min-height:100vh;padding-top:72px">
+<div class="plus-field-content">
+<dc-import name="SiteChrome" hint-size="100%,0"></dc-import>
+<section style="padding:24px 40px 20px">
+<a href="../marketing-homepage/MarketingHomepage.dc.html#work" style="font-size:13px;font-weight:700;letter-spacing:.06em;color:#615D50;text-decoration:none">{{txt.backToWork}}</a>
+<div style="margin-top:24px;display:flex;gap:48px;flex-wrap:wrap">
+<sc-if value="{{project.hasImage}}" hint-placeholder-val="{{true}}">
+<img src="{{project.image}}" style="width:100%;max-width:640px;height:420px;object-fit:cover">
+</sc-if>
+<sc-if value="{{project.noImage}}" hint-placeholder-val="{{false}}">
+<div style="width:100%;max-width:640px;height:420px;background:#C9C4B4"></div>
+</sc-if>
+<div style="flex:1;min-width:280px">
+<span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#615D50;text-transform:uppercase">{{project.meta}}</span>
+<h1 style="font-weight:900;font-size:44px;letter-spacing:-0.01em;margin:10px 0">{{project.title}}</h1>
+<p style="font-size:16px;color:#615D50;line-height:1.6;max-width:420px;margin:0">{{project.description}}</p>
+<table style="margin-top:28px;font-size:13px;border-collapse:collapse">
+<tbody>
+<tr><td style="padding:6px 24px 6px 0;color:#615D50">{{txt.projLabel}}</td><td style="font-weight:700">{{project.title}}</td></tr>
+<tr><td style="padding:6px 24px 6px 0;color:#615D50">{{txt.projNoLabel}}</td><td style="font-weight:700">{{project.number}}</td></tr>
+<tr><td style="padding:6px 24px 6px 0;color:#615D50">{{txt.scaleLabel}}</td><td style="font-weight:700">{{project.scale}}</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section style="padding:60px 40px">
+<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-primary)">{{txt.moreWork}}</span>
+<div style="margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="2">
+<a href="{{p.href}}" style="text-decoration:none;color:inherit;background:#fff;border:1px solid rgba(20,19,16,.14);box-shadow:0 1px 0 rgba(20,19,16,.06)">
+<sc-if value="{{p.hasImage}}" hint-placeholder-val="{{true}}"><img src="{{p.image}}" style="width:100%;height:180px;object-fit:cover"></sc-if>
+<sc-if value="{{p.noImage}}" hint-placeholder-val="{{false}}"><div style="width:100%;height:180px;background:#C9C4B4"></div></sc-if>
+<div style="padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#615D50">{{p.meta}}</span>
+<span style="font-weight:900;font-size:18px;color:#141310">{{p.title}}</span>
+</div></a>
+</sc-for>
+</div>
+</section>
+<footer style="padding:32px clamp(20px,5vw,40px);max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;font-size:13px;line-height:1.7;color:var(--color-graphite)">
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerName}}</p><p style="margin:0">{{txt.footerStudioNo}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerContact}}</p><p style="margin:0"><a href="mailto:studio@morearchitecture.plus">studio@morearchitecture.plus</a></p><p style="margin:0"><a href="tel:+12125550134">+1 (212) 555-0134</a></p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerHours}}</p><p style="margin:0">{{txt.footerHoursValue}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerSite}}</p><p style="margin:0"><a href="../marketing-homepage/MarketingHomepage.dc.html#work">{{txt.navWork}}</a></p><p style="margin:0"><a href="../marketing-about/MarketingAbout.dc.html">{{txt.navStudio}}</a></p><p style="margin:0"><a href="../marketing-contact/MarketingContact.dc.html">{{txt.navContact}}</a></p></div>
+</footer>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const PROJECTS = {
+  civic: {
+    en:{ title:'Civic Cultural Centre', meta:'Civic · 2024', description:'A concrete civic building organized around light, mass, and clear circulation — precision over ornament.' },
+    mt:{ title:'Ċentru Kulturali Ċiviku', meta:'Ċiviku · 2024', description:'Bini ċiviku tal-konkrit organizzat madwar id-dawl, il-massa, u ċ-ċirkolazzjoni ċara — preċiżjoni aktar mill-ornament.' },
+    de:{ title:'Ziviles Kulturzentrum', meta:'Öffentlich · 2024', description:'Ein Betongebäude, organisiert um Licht, Masse und klare Erschließung — Präzision statt Ornament.' },
+    number:'2405', scale:'1:100 @ A1', image:'../../assets/hero-building.jpg'
+  },
+  courtyard: {
+    en:{ title:'Courtyard House', meta:'Residential · 2023', description:'A single-family house wrapped around a private courtyard, adding daylight and quiet to every room it touches.' },
+    mt:{ title:'Dar bil-Bitħa', meta:'Residenzjali · 2023', description:'Dar għal familja waħda mibnija madwar bitħa privata, iżżid dawl u kwiet lil kull kamra li tmiss.' },
+    de:{ title:'Hofhaus', meta:'Wohnen · 2023', description:'Ein Einfamilienhaus um einen privaten Innenhof, das jedem Raum, den es berührt, Licht und Ruhe hinzufügt.' },
+    number:'2312', scale:'1:50 @ A1', image:''
+  },
+  riverside: {
+    en:{ title:'Riverside Offices', meta:'Commercial · 2022', description:'A riverfront office building stacked in additive volumes, each level stepping back to add terrace and shade.' },
+    mt:{ title:'Uffiċċji tax-Xatt', meta:'Kummerċjali · 2022', description:'Bini ta\' uffiċċji fuq ix-xatt tax-xmara, minsuġ f\'volumi addittivi, kull livell jerġa\' lura biex iżid terrazza u dell.' },
+    de:{ title:'Bürogebäude am Fluss', meta:'Gewerbe · 2022', description:'Ein Bürogebäude am Flussufer, additiv gestapelt — jede Ebene tritt zurück und fügt Terrasse und Schatten hinzu.' },
+    number:'2208', scale:'1:200 @ A1', image:''
+  }
+};
+class Component extends DCLogic {
+  state = { uiLang: 'en' };
+  componentDidMount() {
+    this.setState({ uiLang: window.MADS_I18N.getLang() });
+    this._onLangChange = (e) => this.setState({ uiLang: e.detail });
+    window.addEventListener('ds-langchange', this._onLangChange);
+  }
+  componentWillUnmount() { window.removeEventListener('ds-langchange', this._onLangChange); }
+  tr(key) { return window.MADS_I18N.t(this.state.uiLang, key); }
+  renderVals() {
+    const uiLang = this.state.uiLang;
+    const T = ['backToWork','moreWork','projLabel','projNoLabel','scaleLabel','navWork','navStudio','navContact','footerName','footerStudioNo','footerContact','footerHours','footerHoursValue','footerSite'];
+    const txt = {}; T.forEach(k => txt[k] = this.tr(k));
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('project') || 'civic';
+    const raw = PROJECTS[slug] || PROJECTS.civic;
+    const loc = raw[uiLang] || raw.en;
+    const project = { ...loc, number: raw.number, scale: raw.scale, image: raw.image, hasImage: !!raw.image, noImage: !raw.image };
+    const related = Object.keys(PROJECTS).filter(k => k !== slug).slice(0,2).map(k => {
+      const r = PROJECTS[k]; const rl = r[uiLang] || r.en;
+      return { href: '../marketing-project/MarketingProject.dc.html?project=' + k, title: rl.title, meta: rl.meta, image: r.image, hasImage: !!r.image, noImage: !r.image };
+    });
+    return { txt, pageLang: uiLang, project, related };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap");
+:root{
+--font-display:"Archivo","Noto Sans","Arial Black",sans-serif;
+--font-body:"Archivo","Noto Sans",Arial,sans-serif;
+--font-mono:"Archivo","Noto Sans",monospace;
+--weight-black:900;
+--weight-bold:700;
+--weight-medium:500;
+--weight-regular:400;
+--tracking-tight:-0.02em;
+--tracking-normal:0;
+--tracking-wide:0.08em;
+--tracking-widest:0.16em;
+--text-display-xl:clamp(48px,7vw,96px);
+--text-display-l:40px;
+--text-display-m:28px;
+--text-heading:20px;
+--text-body:16px;
+--text-small:13px;
+--text-label:11px;
+--line-tight:0.95; /* @kind other */
+--line-snug:1.15; /* @kind other */
+--line-normal:1.5; /* @kind other */
+}

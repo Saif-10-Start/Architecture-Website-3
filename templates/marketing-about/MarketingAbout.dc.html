@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Marketing About/Studio" description="Studio page: approach, process, values" -->
+<helmet><script src="./ds-base.js"></script><script src="../../i18n.js?v=3"></script><script src="./image-slot.js"></script><style>[lang="mt"],[lang="mt"] *{font-family:"Noto Sans",Arial,sans-serif !important}</style></helmet>
+<div class="bg-plus-field" lang="{{pageLang}}" style="font-family:Archivo,&quot;Noto Sans&quot;,Arial,sans-serif;min-height:100vh;padding-top:72px">
+<div class="plus-field-content">
+<dc-import name="SiteChrome" studio-href="../marketing-about/MarketingAbout.dc.html" hint-size="100%,0"></dc-import>
+<section id="studio" style="padding:56px 40px 60px">
+<div class="text-wash-page text-wash-block" style="max-width:900px;display:block;width:100%">
+<div class="text-wash-content" style="display:block">
+
+<h1 style="font-weight:900;font-size:clamp(40px,6vw,72px);letter-spacing:-0.02em;line-height:1.08;margin:12px 0 0">{{txt.aboutTitle}}</h1>
+<div style="margin-top:24px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<image-slot id="studio-photo" placeholder="Studio photo" style="width:280px;height:260px;flex-shrink:0"></image-slot>
+<p style="font-size:18px;max-width:560px;color:#615D50;line-height:1.6;margin:0">{{txt.aboutLead}}</p>
+</div>
+
+</div>
+</div>
+</section>
+<section style="padding:20px clamp(20px,5vw,40px) 60px;max-width:1200px;margin:0 auto">
+<div class="text-wash-page text-wash-block" style="padding:32px clamp(20px,3vw,40px)">
+<div class="text-wash-content">
+<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-primary)">{{txt.studioSecEyebrow}}</span>
+<h2 style="font-weight:900;font-size:32px;line-height:1.4;margin:14px 0 0;color:var(--color-black)">{{txt.studioSecTitle}}</h2>
+<p style="font-size:15.5px;line-height:1.6;color:var(--color-graphite);max-width:48ch;margin:16px 0 0">{{txt.studioSecBody}}</p>
+</div>
+</div>
+</section>
+<section style="padding:60px 40px;display:flex;gap:60px;align-items:flex-start;flex-wrap:wrap">
+<div class="text-wash text-wash-block" style="flex:0 1 auto;max-width:480px">
+<div class="text-wash-content">
+
+<h2 style="font-weight:900;font-size:36px;letter-spacing:-0.01em;margin:12px 0">{{txt.valuesTitle}}</h2>
+<p style="font-size:16px;color:#615D50;max-width:440px;line-height:1.6">{{txt.valuesBody}}</p>
+</div>
+</div>
+<div class="text-wash text-wash-block" style="flex:0 1 auto;max-width:360px;margin-left:auto">
+<div class="text-wash-content" style="display:flex;flex-wrap:wrap;gap:12px">
+<span style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><img src="../../assets/plus-mark.svg" style="width:11px">{{txt.tagAdditive}}</span>
+<span style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><img src="../../assets/plus-mark.svg" style="width:11px">{{txt.tagIntentional}}</span>
+<span style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><img src="../../assets/plus-mark.svg" style="width:11px">{{txt.tagPrecise}}</span>
+<span style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><img src="../../assets/plus-mark.svg" style="width:11px">{{txt.tagTimeless}}</span>
+<span style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><img src="../../assets/plus-mark.svg" style="width:11px">{{txt.tagBold}}</span>
+<span style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><img src="../../assets/plus-mark.svg" style="width:11px">{{txt.tagFunctional}}</span>
+</div>
+</div>
+</section>
+<section style="padding:70px 40px;background:#141310;color:#F3EFE6;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px">
+<h2 style="font-weight:900;font-size:40px;letter-spacing:-0.01em;margin:0;max-width:420px">{{txt.ctaBig}}</h2>
+<x-import component-from-global-scope="MoreArchitectureDesignSystem_1c3961.Button" variant="accent" hint-size="180px,50px" onClick="{{goContact}}">{{txt.ctaButton}}</x-import>
+</section>
+<footer style="padding:32px clamp(20px,5vw,40px);max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;font-size:13px;line-height:1.7;color:var(--color-graphite)">
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerName}}</p><p style="margin:0">{{txt.footerStudioNo}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerContact}}</p><p style="margin:0"><a href="mailto:studio@morearchitecture.plus" style="color:#8FA9C2">studio@morearchitecture.plus</a></p><p style="margin:0"><a href="tel:+12125550134" style="color:#8FA9C2">+1 (212) 555-0134</a></p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerHours}}</p><p style="margin:0">{{txt.footerHoursValue}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerSite}}</p><p style="margin:0"><a href="../marketing-homepage/MarketingHomepage.dc.html#work" style="color:#8FA9C2">{{txt.navWork}}</a></p><p style="margin:0"><a href="../marketing-services/MarketingServices.dc.html" style="color:#8FA9C2">{{txt.navApproach}}</a></p><p style="margin:0"><a href="../marketing-contact/MarketingContact.dc.html" style="color:#8FA9C2">{{txt.navContact}}</a></p></div>
+</footer>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { uiLang: 'en' };
+  componentDidMount() {
+    this.setState({ uiLang: window.MADS_I18N.getLang() });
+    this._onLangChange = (e) => this.setState({ uiLang: e.detail });
+    window.addEventListener('ds-langchange', this._onLangChange);
+  }
+  componentWillUnmount() { window.removeEventListener('ds-langchange', this._onLangChange); }
+  tr(key) { return window.MADS_I18N.t(this.state.uiLang, key); }
+  renderVals() {
+    const T = ['aboutEyebrow','aboutTitle','aboutLead','studioSecEyebrow','studioSecTitle','studioSecBody','valuesEyebrow','valuesTitle','valuesBody','tagAdditive','tagIntentional','tagPrecise','tagTimeless','tagBold','tagFunctional','ctaBig','ctaButton','navWork','navStudio','navApproach','navContact','footerName','footerStudioNo','footerContact','footerHours','footerHoursValue','footerSite'];
+    const txt = {}; T.forEach(k => txt[k] = this.tr(k));
+    return {
+      txt,
+      pageLang: this.state.uiLang,
+      goContact: () => { window.location.href = '../marketing-contact/MarketingContact.dc.html'; }
+    };
+  }
+}
+</script>
+</body>
+</html>

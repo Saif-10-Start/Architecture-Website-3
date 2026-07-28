@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Marketing Contact" description="Contact page: inquiry form and studio info" -->
+<helmet><script src="./ds-base.js"></script><script src="../../i18n.js?v=3"></script><style>[lang="mt"],[lang="mt"] *{font-family:"Noto Sans",Arial,sans-serif !important}</style></helmet>
+<div class="bg-plus-field" lang="{{pageLang}}" style="font-family:Archivo,&quot;Noto Sans&quot;,Arial,sans-serif;min-height:100vh;padding-top:72px">
+<div class="plus-field-content">
+<dc-import name="SiteChrome" contact-href="../marketing-contact/MarketingContact.dc.html" hint-size="100%,0"></dc-import>
+<section style="padding:56px 40px 40px">
+<div class="text-wash-page text-wash-block" style="max-width:900px">
+<div class="text-wash-content">
+<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-primary)">{{txt.contactEyebrow}}</span>
+<h1 style="font-weight:900;font-size:clamp(40px,6vw,72px);letter-spacing:-0.02em;line-height:0.98;margin:12px 0 0">{{txt.contactHero}}</h1>
+<p style="font-size:18px;max-width:560px;margin-top:20px;color:#615D50">{{txt.contactSub}}</p>
+</div>
+</div>
+</section>
+<section style="padding:20px 40px 80px;display:flex;gap:60px;flex-wrap:wrap">
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;min-width:320px;max-width:520px;background:#fff;border:1px solid rgba(20,19,16,.14);padding:36px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:900;font-size:22px">{{txt.sentTitle}}</span>
+<p style="font-size:15px;color:#615D50;margin:0">{{txt.sentBody}}</p>
+</div>
+</sc-if>
+<sc-if value="{{formVisible}}" hint-placeholder-val="{{true}}">
+<form style="flex:1;min-width:320px;max-width:520px;display:flex;flex-direction:column;gap:16px" onSubmit="{{onSubmit}}">
+<x-import component-from-global-scope="MoreArchitectureDesignSystem_1c3961.Input" label="{{txt.nameLabel}}" placeholder="Jane Doe" value="{{name}}" onChange="{{setName}}" hint-size="100%,66px"></x-import>
+<x-import component-from-global-scope="MoreArchitectureDesignSystem_1c3961.Input" label="{{txt.emailLabel}}" placeholder="you@studio.com" value="{{email}}" onChange="{{setEmail}}" hint-size="100%,66px"></x-import>
+<x-import component-from-global-scope="MoreArchitectureDesignSystem_1c3961.Input" label="{{txt.projectLabel}}" placeholder="Tell us what you're building" value="{{message}}" onChange="{{setMessage}}" hint-size="100%,66px"></x-import>
+<x-import component-from-global-scope="MoreArchitectureDesignSystem_1c3961.Button" variant="primary" size="lg" hint-size="180px,54px">{{txt.sendMessage}}</x-import>
+</form>
+</sc-if>
+</section>
+<footer style="padding:32px clamp(20px,5vw,40px);max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;font-size:13px;line-height:1.7;color:var(--color-graphite)">
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerName}}</p><p style="margin:0">{{txt.footerStudioNo}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerContact}}</p><p style="margin:0"><a href="mailto:studio@morearchitecture.plus">studio@morearchitecture.plus</a></p><p style="margin:0"><a href="tel:+12125550134">+1 (212) 555-0134</a></p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerHours}}</p><p style="margin:0">{{txt.footerHoursValue}}</p></div>
+<div style="min-width:180px"><p style="font-weight:700;color:var(--color-black);margin:0 0 6px">{{txt.footerSite}}</p><p style="margin:0"><a href="../marketing-homepage/MarketingHomepage.dc.html#work">{{txt.navWork}}</a></p><p style="margin:0"><a href="../marketing-about/MarketingAbout.dc.html">{{txt.navStudio}}</a></p><p style="margin:0"><a href="../marketing-services/MarketingServices.dc.html">{{txt.navApproach}}</a></p></div>
+</footer>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { name: '', email: '', message: '', sent: false, uiLang: 'en' };
+  componentDidMount() {
+    this.setState({ uiLang: window.MADS_I18N.getLang() });
+    this._onLangChange = (e) => this.setState({ uiLang: e.detail });
+    window.addEventListener('ds-langchange', this._onLangChange);
+  }
+  componentWillUnmount() { window.removeEventListener('ds-langchange', this._onLangChange); }
+  tr(key) { return window.MADS_I18N.t(this.state.uiLang, key); }
+  renderVals() {
+    const T = ['contactEyebrow','contactHero','contactSub','sentTitle','sentBody','nameLabel','emailLabel','projectLabel','sendMessage','infoStudio','infoEmail','infoPhone','infoStudioNo','navWork','navStudio','navApproach','footerName','footerStudioNo','footerContact','footerHours','footerHoursValue','footerSite'];
+    const txt = {}; T.forEach(k => txt[k] = this.tr(k));
+    return {
+      txt,
+      pageLang: this.state.uiLang,
+      name: this.state.name,
+      email: this.state.email,
+      message: this.state.message,
+      sent: this.state.sent,
+      formVisible: !this.state.sent,
+      setName: (e) => this.setState({ name: e.target.value }),
+      setEmail: (e) => this.setState({ email: e.target.value }),
+      setMessage: (e) => this.setState({ message: e.target.value }),
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

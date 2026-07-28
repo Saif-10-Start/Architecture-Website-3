@@ -1,0 +1,21 @@
+:root{
+--pattern-cross-size:22px;
+}
+.bg-cross-pattern{background-image:radial-gradient(var(--color-coral) 1px,transparent 1.6px);background-size:var(--pattern-cross-size) var(--pattern-cross-size);background-position:0 0}
+.bg-cross-pattern-blue{background-image:radial-gradient(var(--color-blue) 1px,transparent 1.6px);background-size:var(--pattern-cross-size) var(--pattern-cross-size)}
+.bg-cross-pattern-sage{background-image:radial-gradient(var(--color-sage) 1px,transparent 1.6px);background-size:var(--pattern-cross-size) var(--pattern-cross-size)}
+.bg-plus-field{position:relative;background:var(--surface-page)}
+.bg-plus-field::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(135deg,var(--color-coral),var(--color-gold) 35%,var(--color-sage) 65%,var(--color-blue));opacity:0.35;-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+PHJlY3QgeD0iMzAuNSIgeT0iMjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMjYiIHk9IjMwLjUiIHdpZHRoPSIxMiIgaGVpZ2h0PSIzIiBmaWxsPSIjZmZmIi8+PC9zdmc+");-webkit-mask-repeat:repeat;-webkit-mask-size:64px 64px;mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+PHJlY3QgeD0iMzAuNSIgeT0iMjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMjYiIHk9IjMwLjUiIHdpZHRoPSIxMiIgaGVpZ2h0PSIzIiBmaWxsPSIjZmZmIi8+PC9zdmc+");mask-repeat:repeat;mask-size:64px 64px}
+.bg-plus-field>.plus-field-content{position:relative;z-index:1}
+.text-wash{position:relative;display:inline-block}
+.text-wash::before{content:"";position:absolute;inset:-32px;z-index:0;pointer-events:none;background:rgba(217,229,240,0.9);border-radius:38%;filter:blur(40px)}
+.text-wash-block{display:block}
+a{color:#8FA9C2}
+a:hover{color:var(--color-black)}
+.text-wash>.text-wash-content{position:relative;z-index:1}
+.text-wash-dark{position:relative;display:inline-block}
+.text-wash-dark::before{content:"";position:absolute;inset:-40px;z-index:0;pointer-events:none;background:rgba(0,0,0,0.55);border-radius:38%;filter:blur(32px)}
+.text-wash-dark>.text-wash-content{position:relative;z-index:1}
+.text-wash-page{position:relative;display:inline-block}
+.text-wash-page::before{content:"";position:absolute;inset:-32px;z-index:0;pointer-events:none;background:var(--surface-page);border-radius:38%;filter:blur(40px)}
+.text-wash-page>.text-wash-content{position:relative;z-index:1}
